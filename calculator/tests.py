@@ -105,3 +105,28 @@ def test_format_shutter():
     assert format_shutter(1 / 4) == "1/4"
     assert format_shutter(0.8) == "0.8s"
     assert format_shutter(30) == "30s"
+# test_pwa.py
+
+def test_manifest(client):
+    r = client.get("/manifest.webmanifest")
+    assert r["Content-Type"] == "application/manifest+json"
+    data = r.json()
+    assert data["display"] == "standalone"
+    assert {i["sizes"] for i in data["icons"]} >= {"192x192", "512x512"}
+
+def test_service_worker_served_from_root(client):
+    r = client.get("/sw.js")
+    assert r["Content-Type"].startswith("text/javascript")
+    assert r["Cache-Control"] == "no-cache"
+    body = r.content.decode()
+    assert "js/exposure" in body and "js/app" in body   # files cached for offline use
+
+def test_pages_link_the_app(client):
+    html = client.get("/").content.decode()
+    assert 'rel="manifest"' in html
+    assert 'id="exposure-form"' in html and 'id="result"' in html
+
+def test_about_title_is_short(client):
+    html = client.get("/about/").content.decode()
+    title = html.split("<title>")[1].split("</title>")[0]
+    assert title == "How it works · Exposure calculator"

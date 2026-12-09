@@ -3,7 +3,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f6f3e">
+  <link rel="manifest" href="{% url 'calculator:manifest' %}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'icons/favicon-32.png' %}">
+  <!-- iPhone: home-screen icon and full-screen app mode -->
+  <link rel="apple-touch-icon" href="{% static 'icons/apple-touch-icon.png' %}">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Exposure">
   <title>{% block title %}Exposure calculator{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
@@ -15,5 +23,7 @@
     </nav>
     {% block content %}{% endblock %}
   </div>
+  <script src="{% static 'js/exposure.js' %}"></script>
+  <script src="{% static 'js/app.js' %}"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <p>Pick the light, fill in two settings, leave one empty. The empty one gets calculated.</p>
 
 <div class="layout">
-  <form method="get">
+  <form method="get" id="exposure-form">
     {{ form.non_field_errors }}
     <fieldset>
       {% for field in form %}
@@ -15,6 +15,7 @@
     <button type="submit">Calculate</button>
   </form>
 
+  <div id="result" aria-live="polite">
   {% if result %}
     <div class="result">
     <p class="result-title">Set your camera to:</p>
@@ -46,5 +47,6 @@
       {% endif %}
     </div>
   {% endif %}
+  </div>
 </div>
 {% endblock %}
