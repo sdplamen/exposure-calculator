@@ -10,3 +10,6 @@ staticfiles
 db.sqlite3
 Dockerfile
 .dockerignore
+.venv
+.github
+.claude
