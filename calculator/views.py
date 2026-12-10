@@ -29,7 +29,7 @@ def api_exposure(request):
 PWA_ASSETS = [
     "style.css", "js/exposure.js", "js/app.js",
     "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png",
-    "icons/favicon.svg",
+    "icons/favicon.svg", "icons/logo.svg",
 ]
 
 def manifest(request):

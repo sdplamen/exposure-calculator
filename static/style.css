@@ -28,6 +28,8 @@ nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
 nav a:hover { text-decoration: underline; }
 
 h1 { font-size: 1.5rem; margin: 16px 0 8px; }
+/* Logo a little taller than a capital letter, overhanging it equally above and below */
+.title .logo { height: 0.9em; height: 1.25cap; width: auto; vertical-align: -0.09em; vertical-align: -0.125cap; margin-right: 0.3em; }
 
 /* Form: labels above fields, full width */
 fieldset { border: 1px solid #ccc; border-radius: var(--radius); padding: 12px; margin: 0 0 16px; }

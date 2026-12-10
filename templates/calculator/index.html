@@ -1,7 +1,8 @@
 {% extends "calculator/base.html" %}
+{% load static %}
 
 {% block content %}
-<h1>Exposure calculator</h1>
+<h1 class="title"><img class="logo" src="{% static 'icons/logo.svg' %}" alt="">Exposure calculator</h1>
 <p>Pick the light, fill in two settings, leave one empty. The empty one gets calculated.</p>
 
 <div class="layout">
