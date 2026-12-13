@@ -15,3 +15,6 @@ def main():
     iso = a.new_iso or a.iso
     print(f"EV100 = {ev:.2f}")
     print(f"Equivalent: f/{aperture:g}  {format_shutter(solve_shutter(ev, aperture, iso))}  ISO {iso:g}")
+
+if __name__ == "__main__":
+    main()

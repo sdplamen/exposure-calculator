@@ -91,7 +91,7 @@ Interactive docs are at http://127.0.0.1:8000/docs.
 Find an equivalent exposure after changing the aperture or ISO:
 
 ```bash
-python -c "from calculator.cli import main; main()" 8 1/125 100 --new-aperture 4
+python -m calculator.cli 8 1/125 100 --new-aperture 4
 ```
 
 ```

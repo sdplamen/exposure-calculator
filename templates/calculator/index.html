@@ -13,7 +13,9 @@
         {{ field.errors }}{{ field.label_tag }} {{ field }}
       {% endfor %}
     </fieldset>
+    {% comment %} Hidden for now: results update automatically when a setting changes (static/js/app.js).
     <button type="submit">Calculate</button>
+    {% endcomment %}
   </form>
 
   <div id="result" aria-live="polite">
